@@ -1,0 +1,61 @@
+<section class="wrapper">
+    <div class="container-fostrap">
+        <div class="content">
+            <div class="container">
+                <div class="row">
+                    <!-- Loop through FlexFrameDataArray -->
+                    <div *ngFor="let data of FlexShopDataArray; let i = index" class="col-xs-12 col-sm-4 mb-3">
+                        <div class="card">
+                            <!-- Carousel for images -->
+                            <div id="carousel-{{i}}" class="carousel slide" data-bs-ride="carousel">
+                                <div class="carousel-inner">
+                                    <div class="carousel-item active">
+                                        <img src="http://localhost:3000/images/{{data.FlexShop_Logo}}" style="width: 300px; height: 200px;" class="d-block w-100" alt="Image 1" />
+                                    </div>
+                                    <div class="carousel-item">
+                                        <img src="http://localhost:3000/images/{{data.License_Image}}" style="width: 300px; height: 200px;" class="d-block w-100" alt="Image 2" />
+                                    </div>
+                                </div>
+                                <button class="carousel-control-prev" 
+                                        type="button" 
+                                        [attr.data-bs-target]="'#carousel-' + i" 
+                                        data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Previous</span>
+                                </button>
+                                <button class="carousel-control-next" 
+                                        type="button" 
+                                        [attr.data-bs-target]="'#carousel-' + i" 
+                                        data-bs-slide="next">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Next</span>
+                                </button>
+                            </div>
+                            <!-- Card content section -->
+                            <div class="card-content text-center">
+                                <h4 class="card-title">
+                                    Flex Shop
+                                </h4>
+                                <p><strong>Count {{ i + 1 }}</strong></p>
+                                <p>Owner Name: {{ data.FlexShop_Name }}</p>
+                                <p>Location: {{ data.Location_Name }}</p>
+                                <p>Description: {{ data.Description }}</p>
+                                <p>Size: {{ data.License_Number }}</p>
+                                <p>Phone_Number: {{ data.Phone_Number }}</p>
+                                <p>Rent/Month: {{ data.FlexShop_Email }}</p>
+                                <p>Registration Date: {{ data.Reg_Date | date: 'dd-MM-yyyy' }}</p>
+                            </div>
+                            <!-- Action buttons (Accept/Reject) -->
+                            <div class="card-read-more d-flex">
+                                <button class="btn btn-gradient-primary flex-fill"onclick="return confirm('Are you sure you want to Accept?');"
+                                (click)="OnAccept(data.Login_ID)">Accept</button>
+                                <button class="btn btn-gradient-danger flex-fill ms-1" onclick="return confirm('Are you sure you want to Reject?');" 
+                                (click)="OnReject(data.Login_ID)">Reject</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,66 @@
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Prevents page scrolling */
+}
+
+.hero {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 100vh; /* Full viewport height */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px; /* Adds padding to prevent touching edges */
+    box-sizing: border-box;
+}
+
+.form-v10-content {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 10px;
+    width: 85%;
+    max-width: 1100px;
+    max-height: 90vh; /* Prevents it from expanding into header/footer */
+    overflow-y: auto; /* Enables scrolling if needed */
+    display: flex;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.form-left, .form-right {
+    flex: 1;
+    min-width: 48%; /* Ensures both sections take up proper space */
+    max-height: 100%; /* Prevents sections from expanding */
+    overflow: hidden; /* Prevents unnecessary overflow */
+}
+
+/* Ensures form fields take full width */
+.form-row, .form-group {
+    width: 100%;
+}
+
+/* Ensures file inputs do not break layout */
+input[type="file"] {
+    width: 100%;
+}
+
+/* Adds spacing between form sections */
+.form-left {
+    margin-right: 20px;
+}
+.form-flex {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px; /* Adds spacing between fields */
+}
+
+.form-row-1, .form-row-2 {
+    flex: 1; /* Makes both fields equal width */
+}

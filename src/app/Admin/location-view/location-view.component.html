@@ -1,0 +1,54 @@
+<div class="row" style="margin-left:0px;">
+    <div class="col-lg-12 stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h4 class="card-title">Location</h4>
+                    <button class="btn btn-gradient-primary me-2"
+                        [routerLink]="['/adminmaster/locationregisration']">Add Location</button>
+                </div>
+                <p class="card-description"> View <code>Location</code></p>
+                <form class="forms-sample" [formGroup]="LocationViewFormGroup">
+                    <div class="form-group">
+                        <label for="exampleSelectGender">District</label>
+                        <select class="form-select" formControlName="slt_DistrictID" (change)="getLocation()">
+                            <option value="">--Choose District--</option>
+                            <option *ngFor="let data of DistrictDataArray" [value]="data.District_ID">
+                                {{ data.District_Name }}
+                            </option>
+                        </select>
+                    </div>
+                </form>
+
+                <!-- Show table only if a district is selected -->
+                <table class="table" *ngIf="LocationDataArray.length > 0">
+                    <thead>
+                        <tr>
+                            <th>Sl No.</th>
+                            <th>Name</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let data of LocationDataArray; let i = index">
+                            <td>{{ i + 1 }}</td>
+                            <td>{{ data.Location_Name }}</td>
+                            <!-- <td>
+                                <button type="submit"
+                                    [routerLink]="['/adminmaster/flexframeverification',data.Login_ID]"
+                                    class="btn btn-gradient-primary me-2">Edit</button>
+                            </td>
+                            <td>
+                                <button type="submit"
+                                    [routerLink]="['/adminmaster/flexframeverification',data.Login_ID]"
+                                    class="btn btn-gradient-danger me-2">Delete</button>
+                            </td> -->
+                            <!-- <td><label class="badge badge-primary">Edit</label></td>
+                            <td><label class="badge badge-danger">Delete</label></td> -->
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>

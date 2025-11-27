@@ -1,0 +1,136 @@
+<!-- Registration Flex Shop Owner -->
+<!-- MATERIAL DESIGN ICONIC FONT -->
+<link rel="stylesheet"
+    href="/assets/Registration Flex Shop Owner/assets/fonts/material-design-iconic-font/css/material-design-iconic-font.min.css">
+
+<!-- STYLE CSS -->
+<link rel="stylesheet" href="/assets/Registration Flex Shop Owner/assets/css/style.css">
+<body>
+    <div class="wrapper"
+        style="background-image: url('/assets/Guest/assets/images/hero.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; min-height: 100vh; width: 100%; display: flex; justify-content: center; align-items: flex-start; padding: 20px; padding-top: 100px;">
+        <div class="inner"
+            style="max-width: 90%; background: rgba(255, 255, 255, 0.9); padding: 20px; border-radius: 10px; box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);">
+            <form  [formGroup]="RegistrationFlexShopOwnerFormGroup" enctype="multipart/form-data">
+                <h3>Registration Form</h3>
+
+                <!-- Form Container with Three Columns -->
+                <div class="form-container" style="display: flex; flex-wrap: wrap; gap: 15px;">
+
+                    <!-- Column 1 -->
+                    <div class="form-column" style="flex: 1; min-width: 280px;">
+                        <div class="form-wrapper">
+                            <label>Shop Logo:</label>
+                            <div class="form-holder">
+                                <i class="zmdi zmdi-image"></i>
+                                <input type="file" formControlName="file_Logo" (change)="selectFile1($event)" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-wrapper">
+                            <label>Email:</label>
+                            <div class="form-holder">
+                                <i style="font-style: normal; font-size: 15px;">@</i>
+                                <input type="email" formControlName="txt_Email" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-wrapper">
+                            <label>Phone Number:</label>
+                            <div class="form-holder">
+                                <i class="zmdi zmdi-phone"></i>
+                                <input type="text" formControlName="txt_Phno" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-wrapper">
+                            <label>Shop License Image:</label>
+                            <div class="form-holder">
+                                <i class="zmdi zmdi-image"></i>
+                                <input type="file" formControlName="file_LicenseImage" class="form-control" (change)="selectFile2($event)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2 -->
+                    <div class="form-column" style="flex: 1; min-width: 280px;">
+                        <div class="form-wrapper">
+                            <label>Shop Name:</label>
+                            <div class="form-holder">
+                                <i class="zmdi zmdi-store"></i>
+                                <input type="text" formControlName="txt_ShopName" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-wrapper">
+                            <label>Username:</label>
+                            <div class="form-holder">
+                                <i class="zmdi zmdi-account-o"></i>
+                                <input type="text" formControlName="txt_Username" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-wrapper">
+                            <label>Password:</label>
+                            <div class="form-holder">
+                                <i class="zmdi zmdi-lock-outline"></i>
+                                <input type="password" formControlName="txt_Password" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 3 -->
+                    <div class="form-column" style="flex: 1; min-width: 280px;">
+                        <div class="form-wrapper">
+                            <label>District:</label>
+                            <div class="form-holder select">
+                                <select class="form-control" formControlName="slt_DistrictID" (change)="getLocation()">
+                                    <option value="">--Choose District--</option>
+                                    <option *ngFor="let data of DistrictDataArray" value="{{data.District_ID}}">
+                                        {{data.District_Name }}
+                                    </option>
+                                </select>
+                                <i class="zmdi zmdi-pin"></i>
+                            </div>
+                        </div>
+                        <div class="form-wrapper">
+                            <label>Location:</label>
+                            <div class="form-holder select">
+                                <select class="form-control" formControlName="slt_LocationID">
+                                    <option value="">--Choose Location--</option>
+                                    <option *ngFor="let data of LocationDataArray" value="{{data.Location_ID}}">
+                                        {{data.Location_Name }}
+                                    </option>
+                                </select>
+                                <i class="zmdi zmdi-map"></i>
+                            </div>
+                        </div>
+                        <div class="form-wrapper">
+                            <label>Description:</label>
+                            <div class="form-holder">
+                                <i class="zmdi zmdi-mail-send"></i>
+                                <input type="text" formControlName="txt_Description" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-wrapper">
+                            <label>Shop License Number:</label>
+                            <div class="form-holder">
+                                <i class="zmdi zmdi-confirmation-number"></i>
+                                <input type="text" formControlName="txt_LicenseNumber" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Terms & Submit Button -->
+                <div class="form-end" style="text-align: center; margin-top: 20px;">
+                    <!-- <div class="checkbox">
+                        <label>
+                            <input type="checkbox"> I accept the terms and conditions.
+                            <span class="checkmark"></span>
+                        </label>
+                    </div> -->
+                    <div class="button-holder">
+                        <button type="submit" (click)="OnSubmit()" >Register Now</button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</body>

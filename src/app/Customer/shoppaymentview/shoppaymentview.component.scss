@@ -1,0 +1,15 @@
+
+.carousel-control-prev,
+  .carousel-control-next {
+    position: absolute;
+    top: 50%; /* Position vertically at center */
+    transform: translateY(-50%); /* Adjust for exact centering */
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.5); /* Make buttons visible */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -278px;
+  }

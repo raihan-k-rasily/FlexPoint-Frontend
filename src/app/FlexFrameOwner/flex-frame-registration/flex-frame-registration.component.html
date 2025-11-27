@@ -1,0 +1,87 @@
+<div class="row">
+    <div class="col-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h4 class="card-title">Flex Frame</h4>
+                    <button class="btn btn-gradient-primary me-2" [routerLink]="['/flexframeownermaster/flexframeview']">Flex Frame View</button>
+                </div>
+                <p class="card-description"> Registration <code>Flex Frame</code> </p>
+                <form class="forms-sample" [formGroup]="FlexFrameRegistrationFormGroup" (ngSubmit)="OnSubmit()" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label>Frame Image</label>
+                        <input type="file" formControlName="file_FrameImage" (change)="selectFile1($event)">
+                        <div *ngIf="FlexFrameRegistrationFormGroup.get('file_FrameImage')?.touched && FlexFrameRegistrationFormGroup.get('file_FrameImage')?.invalid" class="text-danger">
+                            Frame image is required.
+                        </div>
+                    </div>
+                
+                    <div class="form-group">
+                        <label>License Image</label>
+                        <input type="file" formControlName="file_LicenseImage" (change)="selectFile2($event)">
+                        <div *ngIf="FlexFrameRegistrationFormGroup.get('file_LicenseImage')?.touched && FlexFrameRegistrationFormGroup.get('file_LicenseImage')?.invalid" class="text-danger">
+                            License image is required.
+                        </div>
+                    </div>
+                
+                    <div class="form-group">
+                        <label>District</label>
+                        <select class="form-select" formControlName="slt_DistrictID" (change)="getLocation()">
+                            <option value="">--Choose District--</option>
+                            <option *ngFor="let data of DistrictDataArray" [value]="data.District_ID">{{ data.District_Name }}</option>
+                        </select>
+                        <div *ngIf="FlexFrameRegistrationFormGroup.get('slt_DistrictID')?.touched && FlexFrameRegistrationFormGroup.get('slt_DistrictID')?.invalid" class="text-danger">
+                            District is required.
+                        </div>
+                    </div>
+                
+                    <div class="form-group">
+                        <label>Location</label>
+                        <select class="form-select" formControlName="slt_LocationID">
+                            <option value="">--Choose Location--</option>
+                            <option *ngFor="let data of LocationDataArray" [value]="data.Location_ID">{{ data.Location_Name }}</option>
+                        </select>
+                        <div *ngIf="FlexFrameRegistrationFormGroup.get('slt_LocationID')?.touched && FlexFrameRegistrationFormGroup.get('slt_LocationID')?.invalid" class="text-danger">
+                            Location is required.
+                        </div>
+                    </div>
+                
+                    <div class="form-group">
+                        <label>Route</label>
+                        <input type="text" class="form-control" formControlName="txt_Route" placeholder="Route">
+                        <div *ngIf="FlexFrameRegistrationFormGroup.get('txt_Route')?.touched && FlexFrameRegistrationFormGroup.get('txt_Route')?.invalid" class="text-danger">
+                            Route is required.
+                        </div>
+                    </div>
+                
+                    <div class="form-group">
+                        <label>Size</label>
+                        <input type="text" class="form-control" formControlName="txt_Size" placeholder="Size">
+                        <div *ngIf="FlexFrameRegistrationFormGroup.get('txt_Size')?.touched && FlexFrameRegistrationFormGroup.get('txt_Size')?.invalid" class="text-danger">
+                            Size is required.
+                        </div>
+                    </div>
+                
+                    <div class="form-group">
+                        <label>Description</label>
+                        <input type="text" class="form-control" formControlName="description" placeholder="Description">
+                        <div *ngIf="FlexFrameRegistrationFormGroup.get('description')?.touched && FlexFrameRegistrationFormGroup.get('description')?.invalid" class="text-danger">
+                            Description is required.
+                        </div>
+                    </div>
+                
+                    <div class="form-group">
+                        <label>Rent Per Month</label>
+                        <input type="number" class="form-control" formControlName="rentamount" placeholder="Rent">
+                        <div *ngIf="FlexFrameRegistrationFormGroup.get('rentamount')?.touched && FlexFrameRegistrationFormGroup.get('rentamount')?.invalid" class="text-danger">
+                            Rent is required and must be numeric.
+                        </div>
+                    </div>
+                
+                    <button type="submit" class="btn btn-gradient-primary me-2" [disabled]="FlexFrameRegistrationFormGroup.invalid">Submit</button>
+                    <button type="button" class="btn btn-light" (click)="FlexFrameRegistrationFormGroup.reset()">Cancel</button>
+                </form>                
+            </div>
+        </div>
+    </div>
+</div>

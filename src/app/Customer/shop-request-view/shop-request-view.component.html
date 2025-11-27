@@ -1,0 +1,168 @@
+<div class="hero inner-page" style="background-image: url('/assets/Guest/assets/images/hero.jpg');">
+
+    <div class="container">
+        <div class="row align-items-end ">
+            <div class="col-lg-5">
+                <br>
+                <br>
+                <br>
+                <div class="intro">
+                    <h1><strong>Requests</strong></h1>
+                    <div class="custom-breadcrumbs"><a href="index.html">Home</a> <span class="mx-2">/</span>
+                        <strong>Requests</strong>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="site-section bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <h2 class="section-heading"><strong>Shop Requests</strong></h2>
+                <!-- <p class="mb-5">Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p> -->
+                <!-- <form class="trip-form" [formGroup]="FrameRequestFormGroup">
+                
+                <div class="row align-items-center">
+                  
+                  <div class="mb-6 mb-md-0 col-md-6">
+                    <select formControlName="slt_DistrictID" (change)="getLocation()" class="custom-select form-control">
+                      <option value="">-----------------------------------Select District-----------------------------------</option>
+                      <option *ngFor="let data of DistrictDataArray" [value]="data.District_ID">
+                        {{ data.District_Name }}
+                      </option>
+                    </select>
+                  </div>
+                  <div class="mb-6 mb-md-0 col-md-6">
+                    <select formControlName="slt_LocationID" (change)="getFlexFramebyLID()" class="custom-select form-control">
+                      <option value="">-----------------------------------Select Location-----------------------------------</option>
+                      <option *ngFor="let data of LocationDataArray" [value]="data.Location_ID">
+                          {{ data.Location_Name }}
+                      </option>
+                  </select>
+                  </div>
+                </div>
+                
+              </form> -->
+                <br>
+                <br>
+            </div>
+        </div>
+
+        <div class="row">
+            <div *ngFor="let data of FrameRequestDataArray; let i = index" class="col-md-6 col-lg-4 mb-4">
+                <div class="listing d-block align-items-stretch">
+
+                    <!-- Image Carousel Inside the Card -->
+                    <div class="position-relative" style="height: 200px;">
+                        <div id="carousel{{i}}" class="carousel slide" data-bs-ride="carousel">
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img src="http://localhost:3000/images/{{data.Logo}}" class="d-block w-100"
+                                        style="height: 200px;">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="http://localhost:3000/images/{{data.Flex_Image}}" class="d-block w-100"
+                                        style="height: 200px;">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="http://localhost:3000/images/{{data.FlexShop_Logo}}" class="d-block w-100"
+                                        style="height: 200px;">
+                                </div>
+                            </div>
+
+                            <!-- Navigation Buttons (Properly Positioned) -->
+                            <button class="carousel-control-prev" type="button" [attr.data-bs-target]="'#carousel' + i"
+                                data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden"></span>
+                            </button>
+                            <button class="carousel-control-next" type="button" [attr.data-bs-target]="'#carousel' + i"
+                                data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden"></span>
+                            </button>
+                        </div>
+                    </div>
+
+
+                    <div class="listing-contents h-100">
+                        <h3>{{ data.FlexFrameOwner_Name }}</h3>
+                        <div class="rent-price">
+                            <strong>₹{{ data.Amount }}</strong><span class="mx-1"></span>
+                        </div>
+                        <div class="d-block d-md-flex mb-3 border-bottom pb-3">
+                            <div class="listing-feature pr-4">
+                                <span class="number">{{ data.FlexFrame_Size }}</span>
+                            </div>
+                            <div class="listing-feature pr-4">
+                                <span class="string">{{ data.District_Name }}</span>
+                            </div>
+                            <div class="listing-feature pr-4">
+                                <span class="string">{{ data.Location_Name }}</span>
+                            </div>
+                        </div>
+
+                        <!-- Frame Status Section -->
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge fs-1" [ngClass]="{  'badge-success': data.Status === 'ACCEPTED', 'badge-warning': data.Status === 'REQUESTED',
+                             'badge-danger': data.Status === 'REJECTED' }">
+                                {{ data.Status }}
+                            </span>
+                        </div>
+
+                        <!-- Conditional Payment Buttons -->
+                        <!-- <div *ngIf="data.Status === 'ACCEPTED'" class="d-flex">
+                            <a [routerLink]="['/customermaster/shoppayment', data.FlexMaking_ID]"
+                                class="btn btn-primary btn-sm flex-fill text-center">CONFIRM</a>
+
+                            <a [routerLink]="['/customermaster/framesingle', data.FlexFrame_ID]"
+                                class="btn btn-danger btn-sm flex-fill text-center">DENY</a>
+                        </div> -->
+
+
+
+
+                    </div>
+                </div>
+                <div *ngIf="data.Status === 'ACCEPTED'" class="d-flex">
+                    <a [routerLink]="['/customermaster/shoppayment', data.FlexMaking_ID]"
+                        class="btn btn-primary btn-sm flex-fill text-center">CONFIRM</a>
+
+                    <a (click)="OnDeny(data.FlexMaking_ID)"
+                        class="btn btn-danger btn-sm flex-fill text-center">DENY</a>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- <div class="row">
+            <div class="col-5">
+                <div class="custom-pagination">
+                    <a href="#">1</a>
+                    <span>2</span>
+                    <a href="#">3</a>
+                    <a href="#">4</a>
+                    <a href="#">5</a>
+                </div>
+            </div>
+        </div> -->
+    </div>
+</div>
+
+<!-- <div class="site-section bg-primary py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7 mb-4 mb-md-0">
+                <h2 class="mb-0 text-white">What are you waiting for?</h2>
+                <p class="mb-0 opa-7">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Obcaecati, laboriosam.
+                </p>
+            </div>
+            <div class="col-lg-5 text-md-right">
+                <a href="#" class="btn btn-primary btn-white">Rent a car now</a>
+            </div>
+        </div>
+    </div>
+</div> -->

@@ -1,0 +1,58 @@
+<div class="hero" style="background-image: url('/assets/Guest/assets/images/hero.jpg');">
+    <div class="container">
+        <div class="row align-items-center justify-content-center">
+            <div class="col-lg-10">
+                <div class="row mb-5">
+                    <div class="col-lg-7 intro">
+                        <h1><strong>Rent the frame</strong></h1>
+                    </div>
+                </div>
+
+                <form class="trip-form" [formGroup]="FrameBookingFormGroup">
+                    <div class="row align-items-center">
+                        <div class="mb-3 mb-md-0 col-md-3">
+                            <div class="form-control-wrap">
+                                <input type="date" id="cf-3" formControlName="date_StartDate" [min]="currentDate"
+                                    class="form-control px-3">
+                            </div>
+                        </div>
+                        <div class="mb-3 mb-md-0 col-md-3">
+                            <div class="form-control-wrap">
+                                <input type="date" id="cf-4" formControlName="date_EndDate" [min]="currentDate"
+                                    class="form-control px-3">
+                            </div>
+                        </div>
+                        <div class="mb-3 mb-md-0 col-md-3">
+                            <div class="form-control-wrap">
+                                <input type="text" id="cf-5" formControlName="txt_Months" placeholder="Number of Months"
+                                    class="form-control px-3" readonly>
+                            </div>
+                        </div>
+                        <div class="mb-3 mb-md-0 col-md-3">
+                            <div class="form-control-wrap">
+                                <input type="text" id="cf-6" formControlName="txt_Amount" placeholder="Amount"
+                                    class="form-control px-3" readonly>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="row justify-content-center">
+                        <div class="col-md-4">
+                            <div class="form-control-wrap">
+                                <input type="text" id="cf-7" formControlName="txt_FrameRemark" placeholder="Remark"
+                                    class="form-control px-3">
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="row justify-content-center">
+                        <div class="col-md-4">
+                            <button type="submit" (click)="OnSubmit()" class="btn btn-primary btn-block py-3">Request Now</button>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

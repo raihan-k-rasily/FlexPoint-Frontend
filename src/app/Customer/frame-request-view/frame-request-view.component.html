@@ -1,0 +1,128 @@
+<div class="hero inner-page" style="background-image: url('/assets/Guest/assets/images/hero.jpg');">
+
+  <div class="container">
+    <div class="row align-items-end ">
+      <div class="col-lg-5">
+        <br>
+        <br>
+        <br>
+        <div class="intro">
+          <h1><strong>Requests</strong></h1>
+          <div class="custom-breadcrumbs"><a href="index.html">Home</a> <span class="mx-2">/</span>
+            <strong>Requests</strong>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<div class="site-section bg-light">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <h2 class="section-heading"><strong>Frame Requests</strong></h2>
+        <!-- <p class="mb-5">Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p> -->
+        <!-- <form class="trip-form" [formGroup]="FrameRequestFormGroup">
+              
+              <div class="row align-items-center">
+                
+                <div class="mb-6 mb-md-0 col-md-6">
+                  <select formControlName="slt_DistrictID" (change)="getLocation()" class="custom-select form-control">
+                    <option value="">-----------------------------------Select District-----------------------------------</option>
+                    <option *ngFor="let data of DistrictDataArray" [value]="data.District_ID">
+                      {{ data.District_Name }}
+                    </option>
+                  </select>
+                </div>
+                <div class="mb-6 mb-md-0 col-md-6">
+                  <select formControlName="slt_LocationID" (change)="getFlexFramebyLID()" class="custom-select form-control">
+                    <option value="">-----------------------------------Select Location-----------------------------------</option>
+                    <option *ngFor="let data of LocationDataArray" [value]="data.Location_ID">
+                        {{ data.Location_Name }}
+                    </option>
+                </select>
+                </div>
+              </div>
+              
+            </form> -->
+        <br>
+        <br>
+      </div>
+    </div>
+
+    <div class="row">
+      <div *ngFor="let data of FrameRequestDataArray; let i = index" class="col-md-6 col-lg-4 mb-4">
+        <div class="listing d-block align-items-stretch">
+          <div class="listing-img h-100 mr-4">
+            <img src="http://localhost:3000/images/{{data.FlexFrame_Image}}" style="width: 300px; height: 200px;"
+              alt="Image" class="img-fluid">
+          </div>
+          <div class="listing-contents h-100">
+            <h3>{{ data.FlexFrameOwner_Name }}</h3>
+            <div class="rent-price">
+              <strong>₹{{ data.RentPerMonth }}</strong><span class="mx-1">/</span>month
+            </div>
+            <div class="d-block d-md-flex mb-3 border-bottom pb-3">
+              <div class="listing-feature pr-4">
+                <span class="number">{{ data.FlexFrame_Size }}</span>
+              </div>
+              <div class="listing-feature pr-4">
+                <span class="string">{{ data.District_Name }}</span>
+              </div>
+              <div class="listing-feature pr-4">
+                <span class="string">{{ data.Location_Name }}</span>
+              </div>
+            </div>
+
+            <!-- Frame Status Section -->
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge fs-1" [ngClass]="{
+    'badge-success': data.Booking_Status === 'ACCEPTED',
+    'badge-warning': data.Booking_Status === 'REQUESTED',
+    'badge-danger': data.Booking_Status === 'REJECTED'
+  }">
+                {{ data.Booking_Status }}
+              </span>
+            </div>
+
+            <!-- Conditional Payment Button -->
+            <div *ngIf="data.Booking_Status === 'ACCEPTED'">
+              <p><a [routerLink]="['/customermaster/framepayment', data.FrameBooking_ID]"
+                  class="btn btn-primary btn-sm">PAYMENT</a></p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+<ng-template #noShopData>
+  <p>No shop listings found.</p>
+</ng-template>
+    <!-- <div class="row">
+      <div class="col-5">
+        <div class="custom-pagination">
+          <a href="#">1</a>
+          <span>2</span>
+          <a href="#">3</a>
+          <a href="#">4</a>
+          <a href="#">5</a>
+        </div>
+      </div>
+    </div> -->
+  </div>
+</div>
+
+<!-- <div class="site-section bg-primary py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7 mb-4 mb-md-0">
+        <h2 class="mb-0 text-white">What are you waiting for?</h2>
+        <p class="mb-0 opa-7">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Obcaecati, laboriosam.</p>
+      </div>
+      <div class="col-lg-5 text-md-right">
+        <a href="#" class="btn btn-primary btn-white">Rent a car now</a>
+      </div>
+    </div>
+  </div>
+</div> -->

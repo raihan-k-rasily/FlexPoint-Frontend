@@ -1,0 +1,48 @@
+.carousel {
+    position: relative;
+    width: 100%;
+  }
+  
+  .carousel-inner {
+    position: relative;
+    width: 100%;
+    height: 200px; /* Set this to match image height */
+  }
+  
+  .carousel-item img {
+    width: 100%;
+    height: 200px; /* Match image height */
+    object-fit: cover;
+  }
+  
+  .carousel-control-prev,
+  .carousel-control-next {
+    position: absolute;
+    top: 50%; /* Position vertically at center */
+    transform: translateY(-50%); /* Adjust for exact centering */
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.5); /* Make buttons visible */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -278px;
+  }
+  
+  .carousel-control-prev {
+    left: 10px;
+  }
+  
+  .carousel-control-next {
+    right: 10px;
+  }
+  .d-flex {
+    display: flex;
+    width: 100%;
+}
+
+.d-flex .btn {
+    width: 50%; /* Each button takes up half of the card */
+    border-radius: 0; /* Remove border-radius for a clean split */
+}

@@ -1,0 +1,71 @@
+<div class="hero"
+    style="background-image: url('/assets/Guest/assets/images/hero.jpg'); background-size: cover; background-position: center; padding: 80px 0; color: white; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);">
+    <div class="container">
+        <div class="row align-items-center justify-content-center text-center">
+            <div class="col-lg-10">
+                <div class="row mb-5">
+                    <div class="col-lg-7 intro">
+                        <h1 class="display-4 font-weight-bold">Make the Flex</h1>
+                    </div>
+                </div>
+
+                <form class="trip-form p-4 rounded shadow-lg" [formGroup]="FlexMakingFormGroup"
+                    style="background: rgba(255, 255, 255, 0.9); border-radius: 10px;">
+                    <div class="row align-items-center">
+                        <!-- <div class="mb-3 col-md-3">
+                            <label for="cf-3" class="form-label text-black">Making Date</label>
+                            <input type="date" id="cf-3" formControlName="Making_Date" class="form-control px-3">
+                        </div> -->
+                        <div class="mb-4 col-md-4">
+                            <label for="cf-4" class="form-label text-black">Material</label>
+                            <select class="form-select" formControlName="slt_FlexMaterialID"
+                                class="custom-select form-control">
+                                <option value="">--Choose Material--</option>
+                                <option *ngFor="let data of FlexMaterialDataArray" value="{{data.FlexMaterial_ID}}">
+                                    {{data.FlexMaterial_Name }}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="mb-4 col-md-4">
+                            <label for="cf-5" class="form-label text-black">Flex Image</label>
+                            <input type="file" id="cf-5" formControlName="file_FlexImage" (change)="selectFile1($event)" class="form-control px-3">
+                        </div>
+                        <div class="mb-4 col-md-4">
+                            <label for="cf-6" class="form-label text-black">Content</label>
+                            <input type="text" id="cf-6" formControlName="txt_Content" placeholder="Content" class="form-control px-3">
+                        </div>
+                    </div>
+
+                    <div class="row align-items-center">
+                        <div class="mb-3 col-md-3">
+                            <label for="cf-7" class="form-label text-black">Logo</label>
+                            <input type="file" id="cf-7" formControlName="file_Logo" (change)="selectFile2($event)" class="form-control px-3">
+                        </div>
+                        <!-- <div class="mb-3 col-md-3">
+                            <label for="cf-8" class="form-label text-black">Amount</label>
+                            <input type="number" id="cf-8" formControlName="num_Amount" placeholder="Amount" class="form-control px-3">
+                        </div> -->
+                        <div class="mb-3 col-md-3">
+                            <label for="cf-9" class="form-label text-black">Required Date</label>
+                            <input type="date" id="cf-9" formControlName="date_RequiredDate" class="form-control px-3" [min]="currentDate">
+                        </div>
+                        <div class="mb-3 col-md-3">
+                            <label for="cf-10" class="form-label text-black">Size</label>
+                            <input type="text" id="cf-10" formControlName="txt_Size" placeholder="Size" class="form-control px-3">
+                        </div>
+                        <div class="mb-3 col-md-3">
+                            <label for="cf-10" class="form-label text-black">Remark</label>
+                            <input type="text" id="cf-10" formControlName="txt_Remark" placeholder="Remark" class="form-control px-3">
+                        </div>
+                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-md-4">
+                            <button type="submit" (click)="OnSubmit()"
+                                class="btn btn-primary btn-lg btn-block py-3">Request Now</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

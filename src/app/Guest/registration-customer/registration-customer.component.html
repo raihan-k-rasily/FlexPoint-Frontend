@@ -1,0 +1,137 @@
+<div class="hero" style="background-image: url('/assets/Guest/assets/images/hero.jpg');">
+  <form [formGroup]="CustomerRegistrationFormGroup" class="registration-form"
+    style="max-width: 900px; width: 100%; margin: auto;">
+
+    <div class="segment text-center">
+      <h1>Customer Registration</h1>
+    </div>
+
+    <div class="row">
+      <!-- Left Column -->
+      <div class="col-md-6">
+        <div class="form-group">
+          <label>Full Name <span class="text-danger">*</span></label>
+          <input type="text" formControlName="txt_CustomerName" placeholder="Enter your full name" />
+
+          <div *ngIf="CustomerRegistrationFormGroup.controls['txt_CustomerName'].invalid && 
+            (CustomerRegistrationFormGroup.controls['txt_CustomerName'].dirty || 
+             CustomerRegistrationFormGroup.controls['txt_CustomerName'].touched) || 
+             savestatus">
+            <div *ngIf="CustomerRegistrationFormGroup.controls['txt_CustomerName'].errors?.['required']"
+              style="color: red;">
+              Please Enter Your Name </div>
+            <div *ngIf="CustomerRegistrationFormGroup.controls['txt_CustomerName'].errors['pattern']"
+              style="color: red;">
+              First letter must be character </div>
+          </div>
+
+        </div>
+
+        <div class="form-group">
+          <label>District <span class="text-danger">*</span></label>
+          <select formControlName="slt_DistrictID" (change)="getLocation()">
+            <option value="">--Choose District--</option>
+            <option *ngFor="let data of DistrictDataArray" [value]="data.District_ID">
+              {{ data.District_Name }}
+            </option>
+          </select>
+          <label *ngIf="CustomerRegistrationFormGroup.controls['slt_DistrictID'].invalid && savestatus"
+            class="text-danger">
+            Please select a district.
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label>Location <span class="text-danger">*</span></label>
+          <select formControlName="slt_LocationID">
+            <option value="">--Choose Location--</option>
+            <option *ngFor="let data of LocationDataArray" [value]="data.Location_ID">
+              {{ data.Location_Name }}
+            </option>
+          </select>
+          <label *ngIf="CustomerRegistrationFormGroup.controls['slt_LocationID'].invalid && savestatus"
+            class="text-danger">
+            Please select a location.
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label>Pin Code <span class="text-danger">*</span></label>
+          <input type="text" formControlName="txt_PinCode" placeholder="Enter your Pin Code" />
+
+          <div *ngIf="CustomerRegistrationFormGroup.controls['txt_PinCode'].invalid && 
+                      (CustomerRegistrationFormGroup.controls['txt_PinCode'].dirty || 
+                       CustomerRegistrationFormGroup.controls['txt_PinCode'].touched || 
+                       savestatus)">
+
+            <div *ngIf="CustomerRegistrationFormGroup.controls['txt_PinCode'].errors?.['required']" style="color: red;">
+              Pin Code is required.
+            </div>
+
+            <div *ngIf="CustomerRegistrationFormGroup.controls['txt_PinCode'].errors?.['pattern']" style="color: red;">
+              Pin Code must be exactly 6 digits.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column -->
+      <div class="col-md-6">
+        <div class="form-group">
+          <label>Email <span class="text-danger">*</span></label>
+          <input type="email" formControlName="email" placeholder="Enter your Email" />
+          <div *ngIf="CustomerRegistrationFormGroup.controls['email'].errors['required']" style="color: red;">Please
+            Enter Your Email Address </div>
+          <div *ngIf="CustomerRegistrationFormGroup.controls['email'].errors['email']" style="color: red;">Please
+            check your format of Email </div>
+        </div>
+        <!-- </div> -->
+
+        <div class="form-group">
+          <label>Phone Number <span class="text-danger">*</span></label>
+          <input type="text" formControlName="txt_PhoneNo" placeholder="Enter your Phone Number" />
+
+          <div *ngIf="CustomerRegistrationFormGroup.controls['txt_PhoneNo'].invalid && 
+                  (CustomerRegistrationFormGroup.controls['txt_PhoneNo'].dirty || 
+                   CustomerRegistrationFormGroup.controls['txt_PhoneNo'].touched || 
+                   savestatus)">
+
+            <div *ngIf="CustomerRegistrationFormGroup.controls['txt_PhoneNo'].errors?.['required']" style="color: red;">
+              Phone number is required.
+            </div>
+            <div *ngIf="CustomerRegistrationFormGroup.controls['txt_PhoneNo'].errors?.['pattern']" style="color: red;">
+              Phone number must be exactly 10 digits.
+            </div>
+          </div>
+        </div>
+
+
+        <div class="form-group">
+          <label>Username <span class="text-danger">*</span></label>
+          <input type="text" formControlName="txt_Username" placeholder="Enter your Username" />
+          <label *ngIf="CustomerRegistrationFormGroup.controls['txt_Username'].invalid && savestatus"
+            class="text-danger">
+            Username is required.
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label>Password <span class="text-danger">*</span></label>
+          <input type="password" formControlName="txt_Password" placeholder="Enter your Password" />
+          <label *ngIf="CustomerRegistrationFormGroup.controls['txt_Password'].invalid && savestatus"
+            class="text-danger">
+            Password must be at least 6 characters long, contain letters and numbers.
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <button class="btn btn-primary btn-lg" style="width:800px" type="button" (click)="OnSubmit()">
+        <i class="icon ion-md-person-add"></i> Register
+      </button>
+    </div>
+
+  </form>
+</div>

@@ -1,0 +1,98 @@
+<div class="hero" style="background-image: url('/assets/Guest/assets/images/hero.jpg');">
+    <form [formGroup]="CustomerRegistrationFormGroup" class="registration-form" style="max-width: 900px; width: 100%; margin: auto;">
+      
+      <div class="segment text-center">
+        <h1>Customer Registration</h1>
+      </div>
+  
+      <div class="row">
+        <!-- Left Column -->
+        <div class="col-md-6">
+          <div class="form-group">
+            <label>Full Name <span class="text-danger">*</span></label>
+            <input type="text" formControlName="Customer_Name" placeholder="Enter your full name" />
+            <label *ngIf="CustomerRegistrationFormGroup.controls['Customer_Name'].invalid && savestatus" class="text-danger">
+              Full Name is required and must start with a capital letter.
+            </label>
+          </div>
+  
+          <div class="form-group">
+            <label>District <span class="text-danger">*</span></label>
+            <select formControlName="slt_DistrictID" (change)="getLocation()">
+              <option value="">--Choose District--</option>
+              <option *ngFor="let data1 of DistrictDataArray" [value]="data1.District_ID">
+                {{ data1.District_Name }}
+              </option>
+            </select>
+            <label *ngIf="CustomerRegistrationFormGroup.controls['slt_DistrictID'].invalid && savestatus" class="text-danger">
+              Please select a district.
+            </label>
+          </div>
+  
+          <div class="form-group">
+            <label>Location <span class="text-danger">*</span></label>
+            <select formControlName="slt_LocationID">
+              <option value="{{CustomerDataArray[0].Location_ID}}">{{CustomerDataArray[0].Location_Name}}</option>
+              <option *ngFor="let data1 of LocationDataArray" [value]="data1.Location_ID">
+                {{ data1.Location_Name }}
+              </option>
+            </select>
+            <label *ngIf="CustomerRegistrationFormGroup.controls['slt_LocationID'].invalid && savestatus" class="text-danger">
+              Please select a location.
+            </label>
+          </div>
+  
+          <div class="form-group">
+            <label>Pin Code <span class="text-danger">*</span></label>
+            <input type="text" formControlName="txt_PinCode" placeholder="Enter your Pin Code" />
+            <label *ngIf="CustomerRegistrationFormGroup.controls['txt_PinCode'].invalid && savestatus" class="text-danger">
+              Pin Code must be exactly 6 digits.
+            </label>
+          </div>
+        </div>
+  
+        <!-- Right Column -->
+        <div class="col-md-6">
+          <div class="form-group">
+            <label>Email <span class="text-danger">*</span></label>
+            <input type="email" formControlName="txt_Email" placeholder="Enter your Email" />
+            <label *ngIf="CustomerRegistrationFormGroup.controls['txt_Email'].invalid && savestatus" class="text-danger">
+              Please enter a valid email.
+            </label>
+          </div>
+  
+          <div class="form-group">
+            <label>Phone Number <span class="text-danger">*</span></label>
+            <input type="text" formControlName="txt_PhoneNo" placeholder="Enter your Phone Number" />
+            <label *ngIf="CustomerRegistrationFormGroup.controls['txt_PhoneNo'].invalid && savestatus" class="text-danger">
+              Phone Number must be 10 digits.
+            </label>
+          </div>
+  
+          <div class="form-group">
+            <label>Username <span class="text-danger">*</span></label>
+            <input type="text" formControlName="txt_Username" placeholder="Enter your Username" />
+            <label *ngIf="CustomerRegistrationFormGroup.controls['txt_Username'].invalid && savestatus" class="text-danger">
+              Username is required.
+            </label>
+          </div>
+  
+          <div class="form-group">
+            <label>Password <span class="text-danger">*</span></label>
+            <input type="password" formControlName="txt_Password" placeholder="Enter your Password" />
+            <label *ngIf="CustomerRegistrationFormGroup.controls['txt_Password'].invalid && savestatus" class="text-danger">
+              Password must be at least 6 characters long, contain letters and numbers.
+            </label>
+          </div>
+        </div>
+      </div>
+  
+      <div class="text-center">
+        <button class="btn btn-primary btn-lg" style="width:800px" type="button" >
+          <i class="icon ion-md-person-add"></i> Submit
+        </button>
+      </div>
+  
+    </form>
+  </div>
+  
